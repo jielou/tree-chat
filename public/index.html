@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Branch a conversation from any selected passage without losing its source context." />
+    <title>Tree Chat — conversations that branch</title>
+    <link rel="icon" href="/favicon.svg?v=0.0.1" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="wordmark" href="/" aria-label="Tree Chat home"><span class="wordmark-logo"><img src="/assets/tree-chat-logo.png" alt="" /></span> TREE CHAT <em>v0.0.1</em></a>
+      <div class="topbar-actions">
+        <span id="connectionIndicator" class="connection-indicator">Demo mode</span>
+        <button id="connectionButton" class="quiet-button">Connect Kimi</button>
+      </div>
+    </header>
+
+    <aside id="conversationRail" class="conversation-rail" aria-label="Conversation library"></aside>
+    <main id="app" class="app-shell"></main>
+    <aside id="rightRail" class="right-rail" aria-label="Thread navigation">
+      <section id="threadStatus" class="thread-status"></section>
+      <section id="minimap" class="minimap" aria-label="Conversation map"></section>
+    </aside>
+    <div id="selectionAction" class="selection-action" role="toolbar" aria-label="Actions for selected response text" hidden>
+      <button class="deep-dive-action" data-selection-action="deep-dive">Deep dive <span>✦</span></button>
+      <button data-selection-action="explore">Explore in a new branch <span>↗</span></button>
+    </div>
+
+    <dialog id="connectionDialog" class="connection-dialog">
+      <form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form>
+      <p class="eyebrow">MODEL CONNECTION</p>
+      <h2>Connect your Kimi Code account</h2>
+      <p class="dialog-copy">This local prototype uses Kimi Code’s device sign-in. Kimi opens in a separate tab; your local server stores only encrypted, refreshable tokens.</p>
+      <div id="connectionDialogState" class="dialog-state"></div>
+      <div class="dialog-actions">
+        <button id="startConnection" class="primary-button" type="button">Sign in with Kimi Code</button>
+        <button id="disconnectButton" class="text-button" type="button" hidden>Disconnect this computer</button>
+      </div>
+      <p class="fine-print">For this research build, the server needs an OAuth client ID authorized by Kimi. It deliberately will not impersonate Kimi CLI or another app.</p>
+    </dialog>
+
+    <template id="messageTemplate">
+      <article class="message">
+        <div class="message-meta"></div>
+        <div class="message-content"></div>
+      </article>
+    </template>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

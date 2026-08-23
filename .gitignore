@@ -1,0 +1,30 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.tree-chat-local/
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+.netrc
+credentials.json
+secrets.json
+service-account*.json
+id_rsa
+id_ed25519
+
+# Dependencies and test output
+node_modules/
+coverage/
+output/
+.playwright-cli/
+
+# Generated demo source files (the curated GIF lives in docs/assets/)
+artifacts/
+
+# Editor, OS, and logs
+.DS_Store
+*.log
+npm-debug.log*
